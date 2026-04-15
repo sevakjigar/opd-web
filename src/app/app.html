@@ -1,0 +1,17 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a routerLink="/patients" class="brand">OPD Web</a>
+    <nav class="nav-links">
+      <a routerLink="/patients" routerLinkActive="active">Patients</a>
+      <a routerLink="/appointments" routerLinkActive="active">Appointments</a>
+      <a routerLink="/consultations" routerLinkActive="active">Consultations</a>
+      <a routerLink="/reports" routerLinkActive="active">Reports</a>
+      <a routerLink="/login" routerLinkActive="active" *ngIf="!authService.isAuthenticated()">Login</a>
+      <a href="#" (click)="$event.preventDefault(); logout()" *ngIf="authService.isAuthenticated()">Logout</a>
+    </nav>
+  </header>
+
+  <main class="router-shell">
+    <router-outlet></router-outlet>
+  </main>
+</div>
